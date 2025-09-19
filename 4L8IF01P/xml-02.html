@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+  <title>reveal.js</title>
+
+  <link rel="stylesheet" href="../dist/reset.css">
+  <link rel="stylesheet" href="../dist/reveal.css">
+  <link rel="stylesheet" href="../dist/theme/blood.css">
+
+  <!-- Theme used for syntax highlighted code -->
+  <link rel="stylesheet" href="../plugin/highlight/monokai.css">
+
+  <link rel="stylesheet" href="../css/local.css">
+</head>
+
+<body>
+  <div class="reveal">
+    <div class="slides">
+      <section>
+        <span class="r-fit-text">
+          <h1>Document structuré et métadonnées</h1>
+          <p class="alignCenter">Introduction au langage XML</p>
+        </span>
+      </section>
+      <section>
+        <span class="r-fit-text">
+          <h1>Panorama des dialectes XML</h1>
+        </span>
+      </section>
+      <section>
+        <span class="r-fit-text">
+          <h2>Les dialectes XML</h2>
+          <p>XML est aujourd’hui un langage qui connaît une grande plage d’utilisation. On le retrouve partout et
+            beaucoup d’« applications » XML sont devenus des standards.</p>
+          <p>Voici un panorama des principaux dialectes et applications XML.</p>
+        </span>
+      </section>
+      <section>
+        <section>
+          <span class="r-fit-text">
+            <h3>Publication Web</h3>
+          </span>
+        </section>
+
+        <section>
+          <span class="r-fit-text">
+            <h4>XHTML – eXtensible HyperText Markup Language</h4>
+            <p>Pour la rédaction de pages web. XHTML repose sur la syntaxe XML.</p>
+            <ul>
+              <li>HTML : application SGML</li>
+              <li>XHTML : application XML</li>
+            </ul>
+            <p><a href="https://www.w3.org/TR/xhtml1/">https://www.w3.org/TR/xhtml1/</a></p>
+          </span>
+        </section>
+        <section>
+          <p>XHTML</p>
+<pre>
+<code>
+&lt;html xmlns="http://www.w3.org/1999/xhtml"&gt;
+  &lt;head&gt;
+    <meta charset="UTF-8"/>
+  &lt;/head&gt;
+  &lt;body&gt;
+    <h1>Théorème de Thalès</h1>
+  &lt;/body&gt;
+&lt;/html&gt;
+
+</code>
+</pre>
+        </section>
+
+        <section>
+          <span class="r-fit-text">
+            <h4>MathML – Mathematical Markup Language</h4>
+            <p>Recommandation du W3C pour la description de notations mathématiques.</p>
+            <p>Pris en charge par les navigateurs web.</p>
+            <p><a href="https://www.w3.org/Math/">https://www.w3.org/Math/</a></p>
+          </span>
+        </section>
+        <section>
+          <span class="r-fit-text">
+            <p>MathML</p>
+            <p><math xmlns="http://www.w3.org/1998/Math/MathML">
+                <mrow>
+                  <mfrac>
+                    <mi mathvariant="italic">AD</mi>
+                    <mi mathvariant="italic">AB</mi>
+                  </mfrac>
+                  <mo stretchy="false">=</mo>
+                  <mfrac>
+                    <mi mathvariant="italic">AE</mi>
+                    <mi mathvariant="italic">AC</mi>
+                  </mfrac>
+                  <mo stretchy="false">=</mo>
+                  <mfrac>
+                    <mi mathvariant="italic">DE</mi>
+                    <mi mathvariant="italic">BC</mi>
+                  </mfrac>
+                </mrow>
+              </math></p>
+<pre>
+<code>
+<math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mrow>
+    <mfrac>
+      <mi mathvariant="italic">AD</mi>
+      <mi mathvariant="italic">AB</mi>
+    </mfrac>
+    <mo stretchy="false">=</mo>
+    <mfrac>
+      <mi mathvariant="italic">AE</mi>
+      <mi mathvariant="italic">AC</mi>
+    </mfrac>
+    <mo stretchy="false">=</mo>
+    <mfrac>
+      <mi mathvariant="italic">DE</mi>
+      <mi mathvariant="italic">BC</mi>
+    </mfrac>
+    </mrow>
+</math>
+
+</code>
+</pre>
+          </span>
+        </section>
+
+        <section>
+          <span class="r-fit-text">
+            <h4>SVG – Scalable Vector Graphics</h4>
+            <p>Développé par la W3C pour la description d’objets vectoriels.</p>
+            <p>Utilisé par de nombreux logiciels</p>
+            <p>Pris en charge par les navigateurs web</p>
+            <p><a href="https://www.w3.org/TR/SVG2/">https://www.w3.org/TR/SVG2/</a></p>
+          </span>
+        </section>
+        <section>
+          <span class="r-fit-text">
+            <p>SVG</p>
+            <p>
+              <svg height="210" width="500" display="block">
+                <polygon points="60,10 10,100 110,100" fill="none" stroke="orangered" stroke-width="3" />
+                <line x1="10" y1="60" x2="110" y2="60" fill="none" stroke="black" stroke-width="3" />
+                <text x="45" y="12" fill="white">A</text>
+                <text x="22" y="55" fill="white">D</text>
+                <text x="87" y="55" fill="white">E</text>
+                <text x="0" y="95" fill="white">B</text>
+                <text x="110" y="95" fill="white">C</text>
+              </svg>
+            </p>
+<pre>
+<code>
+<svg height="210" width="500" display="block">
+  <polygon points="60,10 10,100 110,100" fill="none" stroke="orangered" stroke-width="3" />
+  <line x1="10" y1="60" x2="110" y2="60" fill="none" stroke="black" stroke-width="3" />
+  <text x="45" y="12" fill="black">A</text>
+  <text x="22" y="55" fill="black">D</text>
+  <text x="87" y="55" fill="black">E</text>
+  <text x="0" y="95" fill="black">B</text>
+  <text x="110" y="95" fill="black">C</text>
+</svg>
+
+</code>
+</pre>
+          </span>
+        </section>
+        <section>
+          <span class="r-fit-text">
+            <h4>XForms – Formulaires web</h4>
+            <p>Dialecte XML pour la création de formulaires et d’applications web. C'est une spécification du W3C.</p>
+            <p>Modèle MVC, reposant sur une distinction entre le fond et la forme, en opérant une séparation entre les
+              données et l’interface.</p>
+            <p>Typage (fort) des données.</p>
+            <p>Non pris en charge par les navigateurs, nécessite un client.</p>
+            <p><a href="https://www.w3.org/TR/xforms11/">https://www.w3.org/TR/xforms11/</a></p>
+          </span>
+        </section>
+        <section>
+          <p>XForms</p>
+<pre>
+<code>
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;?xml-stylesheet href="xsltforms/xsltforms.xsl" type="text/xsl"?&gt;
+&lt;html xmlns="http://www.w3.org/1999/xhtml" xmlns:xf="http://www.w3.org/2002/xforms"&gt;
+  &lt;head&gt;
+    &lt;title&gt;Hello World app with XForms&lt;/title&gt;
+    <xf:model>
+      <xf:instance>
+        <data xmlns="">
+          <input/>
+        </data>
+      </xf:instance>
+    </xf:model>
+  &lt;/head&gt;
+  &lt;body&gt;
+    <xf:input ref="input" incremental="true">
+      <xf:label>Votre nom ici :</xf:label>
+    </xf:input>
+    &lt;xf:output value="concat('Hello ', input)"/&gt;
+  &lt;/body&gt;
+&lt;/html&gt;
+
+</code>
+</pre>
+        </section>
+      </section>
+
+      <section>
+
+        <section>
+          <span class="r-fit-text">
+            <h3>Traitements de Texte</h3>
+          </span>
+        </section>
+
+
+        <section>
+          <span class="r-fit-text">
+            <h4>Office Open XML et OpenDocument</h4>
+            <p>Office Open XML : .docx, .xlsx, .pptx</p>
+            <p>OpenDocument : .odt, .ods, .odp, .odg, .odc, .odf, .odb, .odi, .odm</p>
+          </span>
+        </section>
+        <section>
+          <span class="r-fit-text">
+            <p>Exemple</p>
+<pre>
+<code>
+<office:body>
+  <office:text>
+    <text:p text:style-name="Title">Théorème de Thalèse</text:p>
+    <text:p text:style-name="P1">
+      <draw:frame 
+        draw:style-name="fr1" 
+        draw:name="Object1" 
+        text:anchor-type="as-char" 
+        svg:y="-0.619cm" 
+        svg:width="2.995cm" 
+        svg:height="0.998cm"
+        draw:z-index="0">
+        <!--object appelle en réalité un objet MathML-->
+        <draw:object xlink:href="./Object 1" xlink:type="simple" xlink:show="embed" xlink:actuate="onLoad"/>
+        <draw:image xlink:href="./ObjectReplacements/Object 1" xlink:type="simple" xlink:show="embed" xlink:actuate="onLoad"/>
+      </draw:frame>
+    </text:p>
+  </office:text>
+</office:body>
+
+</code>
+</pre>
+          </span>
+        </section>
+      </section>
+
+      <section>
+
+        <section>
+          <span class="r-fit-text">
+            <h3>Formats de métadonnées</h3>
+          </span>
+        </section>
+
+
+        <section>
+          <span class="r-fit-text">
+            <h4>RDF – Resource Description Framework</h4>
+            <p>Modèle de données pour la description de ressources sur le web</p>
+            <p>Recommandation du W3C</p>
+            <p>Représentation de graphes RDF sous la forme de triplets : sujet – prédicat – objet</p>
+            <p>Une syntaxe XML</p>
+            <p>Utilisation de vocabulaires pour le web sémantique (Dublin Core, FOAF, etc.)</p>
+            <p><a href="https://www.w3.org/RDF/">https://www.w3.org/RDF/</a></p>
+          </span>
+        </section>
+
+        <section>
+          <span class="r-fit-text">
+            <p>RDF</p>
+<pre>
+<code>
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dc="http://purl.org/dc/elements/1.0/">
+  <rdf:Description rdf:about="http://coursXML/M1DEFI/nanterre">
+    <dc:creator>J Morvan</dc:creator>
+    <dc:title>Document structuré et métadonnées</dc:title>
+    <dc:description>Introduction aux langages et technologies XML.</dc:description>
+    <dc:date>2021-10-28</dc:date>
+  </rdf:Description>
+</rdf:RDF>
+
+</code>
+</pre>
+          </span>
+        </section>
+
+        <section>
+          <span class="r-fit-text">
+            <h4>MARC in XML</h4>
+            <p>
+              Syntaxe XML du format d’échange de données bibliographiques informatisées MARC (MAchine-Readable
+              Cataloging).
+              Chaque champ et sous-champ devient un élément ou un sous-élément identifié par des attributs représentant
+              les étiquettes et les indicateurs.
+            </p>
+            <p><a href="http://www.loc.gov/standards/marcxml/">http://www.loc.gov/standards/marcxml/</a></p>
+          </span>
+        </section>
+        <section>
+        <span class="r-fit-text">
+        <p>MARC in XML</p>
+<pre>
+<code>
+<record
+  xmlns="http://www.loc.gov/MARC21/slim"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://www.loc.gov/MARC21/slim http://www.loc.gov/standards/marcxml/schema/MARC21slim.xsd">
+  <!-- identifiant (regex)-->
+  <leader>00001xml a2200123 a 4500</leader>
+  <datafield tag="100" ind1="1" ind2=" ">
+    <subfield code="a">Zola, Émile.</subfield>
+    <subfield code="d">1840-1902</subfield>
+  </datafield>
+  <datafield tag="245" ind1="1" ind2="0">
+    <subfield code="a">Germinal</subfield>
+  </datafield>
+  <datafield tag="260" ind1=" " ind2=" ">
+    <subfield code="a">Paris :</subfield>
+    <subfield code="b">Charpentier</subfield>
+    <subfield code="c">1885</subfield>
+  </datafield>
+</record>
+
+</code>
+</pre>
+          </span>
+        </section>
+
+
+        <section>
+          <span class="r-fit-text">
+            <h4>MODS – Metadata Object Description Schema</h4>
+            <p>Autre format d’échange de données bibliographique</p>
+            <p>Pour la description de tous types de documents, sur tous supports</p>
+            <p>Peut être utilisé comme format intermédiaire : conversion de données MARC et non MARC</p>
+            <p><a href="http://www.loc.gov/standards/mods/">http://www.loc.gov/standards/mods/</a></p>
+          </span>
+        </section>
+
+        <section>
+          <span class="r-fit-text">
+            <p>MODS</p>
+<pre>
+<code>
+&lt;?xml-model href="http://www.loc.gov/standards/mods/v3/mods-3-7.xsd"?&gt;
+<mods xmlns="http://www.loc.gov/mods/v3" version="3.7">
+  <titleInfo>
+    <title>Germinal</title>
+  </titleInfo>
+  <name type="personal" usage="primary">
+    <namePart>Zola, Émile.</namePart>
+  </name>
+  <typeOfResource>text</typeOfResource>
+  <genre authority="marcgt">bibliography</genre>
+  <originInfo>
+    <place>
+      <placeTerm type="text">Paris</placeTerm>
+    </place>
+    <publisher>Charpentier</publisher>
+    <dateIssued>1885</dateIssued>
+  </originInfo>
+  <language>
+    <languageTerm type="code">fra</languageTerm>
+  </language>
+</mods>
+
+</code>
+</pre>
+          </span>
+        </section>
+
+        <section>
+          <span class="r-fit-text">
+            <h4>EAD – Encoded Archival Description</h4>
+            <p>Standard international pour la description d’instruments de recherche archivistiques</p>
+            <p>Expression de la norme archivistique ISAD G</p>
+            <p>&lt;eadheader/&gt; pour la description des métadonnées</p>
+            <p><a href="https://www.loc.gov/ead/">https://www.loc.gov/ead/</a></p>
+          </span>
+        </section>
+        <section>
+          <span class="r-fit-text">
+            <p>EAD</p>
+<pre>
+<code>
+<eadheader>
+  <eadid>z1j_999_1010</eadid>
+  <filedesc>
+    <titlestmt>
+      <titleproper>Greffiers des bâtiments (1776)</titleproper>
+      <subtitle>Inventaire analytique des articles Z/1j/999 à Z/1j/1010</subtitle>
+      <author>établi par JHB, LL, PC sous la direction de RC, et al.</author>
+    </titlestmt>
+    <editionstmt>
+      <edition>Première édition électronique</edition>
+    </editionstmt>
+    <publicationstmt>
+      <publisher>Archives nationales de France</publisher>
+      <address>
+        <addressline>Pierrefitte-sur-Seine</addressline>
+      </address>
+      <date>2018</date>
+    </publicationstmt>
+  </filedesc>
+  <profiledesc>
+    <creation>Cet instrument de recherche a été rédigé avec un logiciel de traitement de texte.</creation>
+    <langusage>
+      <language langcode="fre">Il est en français.</language>
+    </langusage>
+    <descrules>Conforme à la norme ISAD(G) et aux règles d’application de la DTD EAD (version 2002) aux Archives nationales, il a reçu le visa du Service interministériel des Archives de France le .....</descrules>
+  </profiledesc>
+</eadheader>
+
+</code>
+</pre>
+          </span>
+        </section>
+      </section>
+
+      <section>
+
+        <section>
+          <span class="r-fit-text">
+            <h3>Édition de documents</h3>
+          </span>
+        </section>
+
+
+        <section>
+          <span class="r-fit-text">
+            <h4>TEI – Text Encoding Initiative</h4>
+            <p>Le standard pour l’édition électronique de documents</p>
+            <p>Poughkeepsie, 13 novembre 1987 – avant le W3C et HTML – mettre en place des recommandations pour
+              l’encodage des textes</p>
+            <p>La TEI s’est d’abord appuyée sur SGML avant de suivre de près le développement de XML et de l’adopter</p>
+            <p>Principe des Guidelines (recommandations) pour encoder tous types de textes</p>
+            <p>Communauté d’utilisateurs importante</p>
+            <p><a href="https://tei-c.org/">https://tei-c.org/</a></p>
+          </span>
+        </section>
+        <section>
+          <span class="r-fit-text">
+            <p>TEI</p>
+<pre>
+<code>
+<TEI>
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>
+          2745. Dufort à Condorcet, après le 19 juillet 1790,
+          Paris, Bibliothèque de l’Institut de France, Ms 865, f. 406.
+        </title>
+        <respStmt>
+          <resp>Encodée en XML/TEI par</resp>
+          <persName>JM</persName>
+        </respStmt>
+      </titleStmt>
+      <publicationStmt>
+        <p>no publication statement available</p>
+      </publicationStmt>
+      <sourceDesc xml:id="IDC2745">
+        <msDesc>
+          <msIdentifier>
+            <settlement>Paris</settlement>
+            <repository>Bibliothèque de l’Institut de France</repository>
+            <idno>Ms 865, f. 406.</idno>
+            <altIdentifier>
+              <idno>IDC 2745</idno>
+            </altIdentifier>
+          </msIdentifier>
+        </msDesc>
+      </sourceDesc>
+    </fileDesc>
+    <profileDesc>
+      <correspDesc>
+        <correspAction type="sent">
+          <persName>Dufort</persName>
+          <date when="1790-07-19"/>
+        </correspAction>
+        <correspAction type="received">
+          <persName>Condorcet</persName>
+        </correspAction>
+      </correspDesc>
+    </profileDesc>
+    <revisionDesc>
+      <change who="#NR"><p>revue_NR (d’après convention de 2019)</p></change>
+    </revisionDesc>
+  </teiHeader>
+  <text>
+    &lt;body&gt;
+      <div xml:lang="fr">
+        <p>
+          <pb n="406_r"/><persName>M Dufort</persName> est venu pour avoir 
+          l’honneur de voir <persName>Monsieur de Condorcet</persName> et 
+          le remercier de l’écolière qu’il a eu la bonté de lui procurer.</p>
+        <closer>
+          <signed><persName>Dufort</persName></signed>
+          <address rend="alignRight">
+            <addrLine>
+              <placeName>Rue Percée et André des Arts, N.°6</placeName>
+            </addrLine>
+          </address>
+        </closer>
+        <pb n="406_v"/><note type="edition">Inscription allographe</note>
+      </div>
+    &lt;/body&gt;
+  </text>
+</TEI>
+
+</code>
+</pre>
+          </span>
+        </section>
+
+        <section>
+          <h4>MEI – Music Encoding Initiative</h4>
+          <p>Projet open source pour l’encodage de documents musicaux</p>
+          <p>Logique calquée en partie sur la TEI</p>
+          <p><a href="https://music-encoding.org/">https://music-encoding.org/</a></p>
+        </section>
+        <section>
+          <span class="r-fit-text">
+            <p>MEI</p>
+<pre>
+<code>
+<mei xmlns="http://www.music-encoding.org/ns/mei">
+  <meiHead/>
+  <music>
+    &lt;body&gt;
+      <mdiv>
+        <score>
+          <scoreDef>
+            <staffGrp>
+              <staffDef clef.shape="G" clef.line="2" n="1" lines="5"/>
+            </staffGrp>
+          </scoreDef>
+          <section>
+            <measure>
+              <staff n="1">
+                <layer>
+                  <note pname="e" oct="4" dur="4" dots="1"/>
+                  <note pname="d" oct="4" dur="8"/>
+                  <note pname="c" oct="4" dur="4"/>
+                  <note pname="d" oct="4" dur="4"/>
+                  <note pname="e" oct="4" dur="4"/>
+                  <note pname="e" oct="4" dur="4"/>
+                  <note pname="e" oct="4" dur="2"/>
+                </layer>
+              </staff>
+            </measure>
+          </section>
+        </score>
+      </mdiv>
+    &lt;/body&gt;
+  </music>
+</mei>
+
+</code>
+</pre>
+          </span>
+        </section>
+      </section>
+
+    </div>
+  </div>
+
+  <script src="../dist/reveal.js"></script>
+  <script src="../plugin/notes/notes.js"></script>
+  <script src="../plugin/markdown/markdown.js"></script>
+  <script src="../plugin/highlight/highlight.js"></script>
+  <script>
+    // More info about initialization & config:
+    // - https://revealjs.com/initialization/
+    // - https://revealjs.com/config/
+    Reveal.initialize({
+      hash: true,
+
+      // Learn about plugins: https://revealjs.com/plugins/
+      plugins: [RevealMarkdown, RevealHighlight, RevealNotes]
+    });
+  </script>
+</body>
+
+</html>

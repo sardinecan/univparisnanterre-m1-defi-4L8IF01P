@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+  <title>reveal.js</title>
+
+  <link rel="stylesheet" href="../dist/reset.css">
+  <link rel="stylesheet" href="../dist/reveal.css">
+  <link rel="stylesheet" href="../dist/theme/blood.css">
+
+  <!-- Theme used for syntax highlighted code -->
+  <link rel="stylesheet" href="../plugin/highlight/monokai.css">
+
+  <link rel="stylesheet" href="../css/local.css">
+</head>
+
+<body>
+  <div class="reveal">
+    <div class="slides">
+      <section>
+        <span class="r-fit-text">
+          <h1>Document structuré et métadonnées</h1>
+          <p class="alignCenter">Introduction au langage XML</p>
+        </span>
+      </section>
+
+
+      <section>
+        <span class="r-fit-text">
+          <h2>Publier des documents XML</h2>
+        </span>
+      </section>
+
+      <section>
+        <span class="r-fit-text">
+          <h3>Transformation & présentation</h3>
+          <p>Dans un document XML, on décrit la structure d’un document, mais pas (toujours) sa forme, la façon dont il doit être présenté.</p>
+          <p>Même si un document XML n’est que du texte et qu’on peut le lire tel quel, il est généralement transformé afin d’être publié.</p>
+          <p>On distingue alors le format de saisie (ou d’entrée), qui répond aux besoins de l’auteur, et le format de sortie, pour le confort du lecteur.</p>
+        </span>
+      </section>
+
+      <section>
+        <span class="r-fit-text">
+          <h3>Transformation & présentation</h3>
+          <p>Transformation d’un document XML :</p>
+          <ul>
+            <li>vers un autre vocabulaire XML (p. ex. XHTML)</li>
+            <li>vers un format non XML</li>
+          </ul>
+          <p>
+            Pour une publication Web, la transformation peut intervenir soit côté client, dans le navigateur, soit côté
+            serveur.
+          </p>
+        </span>
+      </section>
+
+      <section>
+        <span class="r-fit-text">
+          <h3>Transformation & présentation</h3>
+          <p>Les principaux langages de transformation et de publication des documents XML</p>
+          <ul>
+            <li>CSS (côté client)</li>
+            <li>XSL (côté client et côté serveur)</li>
+            <li>XQuery</li>
+          </ul>
+        </span>
+      </section>
+
+      <section>
+        <section>
+          <span class="r-fit-text">
+            <h3>Cascading Style Sheets</h3>
+          </span>
+        </section>
+        <section>
+          <span class="r-fit-text">
+            <h4>CSS – feuilles de style en cascade</h4>
+            <p>C’est un standard du W3C.</p>
+            <p>CSS est une syntaxe non XML pour décrire la présentation de documents HTML et XML.</p>
+            <p>Une feuille de style CSS est une simple liste d’éléments auxquels on applique des styles.</p>
+            <p>CSS est très simple à utiliser, aucune transformation n’est effectuée. Il suffit de lier un document XML à une feuille de style par l’intermédiaire d’une instruction de traitement. Cette instruction est reconnue par le navigateur qui applique les styles aux éléments XML.</p>
+            <pre><code>&lt;?xml-stylesheet type="text/css" href="mon/fichier/css.css"?&gt;</code></pre>
+            <p>Les données textuelles sont présentées plus ou moins comme elles apparaissent dans le document XML.</p>
+          </span>
+        </section>
+        <section>
+					<h2>CSS – Syntaxe</h2>
+					<pre>
+		        <code>
+			        /*une déclaration*/
+			        p /*sélecteur*/ {
+			          color /*propriété*/: red /*valeurs*/; 
+			          font-size: 1em ;
+			        }
+		        </code>
+	        </pre>
+				</section>
+        <section>
+					<span class="r-fit-text">
+						<h3>Les sélecteurs simples</h3>
+						<p>Documentation</p>
+						<p>Exemples</p>
+						<p>Sélecteur de type : cible les éléments qui correspondent au nom indiqué. Syntaxe : nomElement</p>
+						<p>Sélecteur de classe : cible les éléments au regard de la valeur de leur attribut class. Syntaxe : .nomClass | nomElement.nomClass</p>
+						<p>Sélecteur d’identifiant : cible les éléments au regard de la valeur de leur attribut id. Syntaxe : #valeurId</p>
+						<p>Sélecteur universel : cible n’importe quel élément. Syntaxe : *</p>
+						<p>Sélecteur d’attribut : cible les éléments qui possèdent un attribut particulier ou qui possèdent un attribut avec une valeur particulière Syntaxe : [nomAttribut] (autres possibilités dans la documentation) </p>
+					</span>
+				</section>
+        <section>
+					<span class="r-fit-text">
+						<h3>Les types de boîte</h3>
+						<p>la propriété display</p>
+						<p>La propriété display permet de définir la façon dont les boîtes vont se comporter au regard des autres éléments environnants.</p>
+					</span>
+				</section>
+				<section>
+					<span class="r-fit-text">
+						<h3>display: block</h3>
+						<p>paragraphes, titres, etc.</p>
+						<p>Prend toute la largeur disponible (par défaut)</p>
+						<p>La hauteur et la largeur peuvent être définies manuellement</p>
+						<p>Deux éléments block ne peuvent être côte à côte</p>
+						<p>Les marges intérieures/extérieures et les bordures repoussent les autres éléments environnants</p>
+					</span>
+				</section>
+				<section>
+					<span class="r-fit-text">
+						<h3>display: inline</h3>
+						<p>Prend uniquement la dimension de son contenu</p>
+						<p>La hauteur et la largeur ne peuvent pas être définies manuellement</p>
+						<p>N’induit pas de retour à la ligne avec les éléments environnants</p>
+						<p>Les marges intérieures/extérieures et bordures verticales sont appliquées mais ne repoussent pas les éléments alentours</p>
+						<p>Les marges intérieures/extérieures et bordures horizontales sont appliquées et repoussent les éléments alentours</p>
+					</span>
+				</section>
+				<section>
+					<span class="r-fit-text">
+						<h3>display: inline-block</h3>
+						<p>À mi-chemin entre les display block et inline.</p>
+						<p>Les éléments se comportent comme des éléments inline, mais il est possible de définir une largeur et une hauteur spécifiques.</p>
+						<p>Les marges extérieures/intérieures, et les bordures repoussent bien les éléments environnants.</p>
+					</span>
+				</section>
+				<section>
+					<span class="r-fit-text">
+						<h3>Les autres valeurs de display</h3>
+						<p>Il existe d’autres valeurs pour la propriété display</p>
+						<ul>
+							<li>none : masque les éléments. Ils sont retirés de l’arbre d’accessibilité</li>
+							<li>list-item : les éléments se comportent comme des items de liste</li>
+							<li>flex : éléments flexibles (capacité à modifier leurs dimensions pour occuper l’espace disponible)</li>
+							<li>grid : grille css</li>
+							<li>etc.</li>
+						</ul>
+					</span>
+				</section>
+        <section>
+          < class="r-fit-text">
+            <h4>CSS – quelques propriétés utiles…</h4>
+              <table>
+                <tbody>
+                  <tr>
+                    <td>
+                      Déclaration
+                    </td>
+                    <td>
+                      Définition
+                    </td>
+                    <td>
+                      Valeurs
+                    </td>
+                    <td>
+                      Exemples
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      margin
+                    </td>
+                    <td>
+                      définit la taille des marges sur les quatre côtés de l'élément. C'est une propriété raccourcie. Il est possible de manipuler les autres propriétés de marges : margin-top, margin-right, margin-bottom et margin-left
+                      </p>
+                    </td>
+                    <td>
+                      pixels (px), centimètre (cm), pourcentage (%), relative à la taille de la police (em), etc.
+                    </td>
+                    <td>
+                      margin : 1 cm <br/>
+                      margin-bottom: 50px;<br/>
+                      margin-left: 85%;
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      width
+                    </td>
+                    <td>
+                      définit la largeur de la boîte du contenu d'un élément.
+                    </td>
+                    <td>
+                      pixels (px), centimètre (cm), pourcentage (%), relative à la taille de la police (em), etc.
+                    </td>
+                    <td>
+                      width:50%;
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      font-family
+                    </td>
+                    <td>
+                      définit la police de caractère
+                    </td>
+                    <td>
+                      nom d'une police
+                    </td>
+                    <td>
+                      font-family:&nbsp; Helvetica;
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      font-size
+                    </td>
+                    <td>
+                      définit la taille de la police de caractère
+                    </td>
+                    <td>
+                      em, point (pt), pixel (px), etc.
+                    </td>
+                    <td>
+                      font-size:3em;<br/>
+                      font-size:12pt;
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      font-style
+                    </td>
+                    <td>
+                      permet de sélectionner une fonte italique
+                    </td>
+                    <td>
+                      normal | italic | oblique
+                    </td>
+                    <td>
+                      font-style: italic;
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+          </span>
+        </section>
+        <section>
+          <span class="r-fit-text">
+            CSS – quelques propriétés utiles…
+        
+            <table>
+              <tbody>
+                <tr>
+                  <td>
+                    Déclaration
+                  </td>
+                  <td>
+                    Définition
+                  </td>
+                  <td>
+                    Valeurs
+                  </td>
+                  <td>
+                    Exemples
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    font-weight
+                  </td>
+                  <td>
+                    définit la graisse utilisée pour le texte.
+                  </td>
+                  <td>
+                    normal | bold | bolder, etc.
+                  </td>
+                  <td>
+                    font-weight: bold;
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    color
+                  </td>
+                  <td>
+                    définit la couleur du texte
+                  </td>
+                  <td>
+                    nom de la couleur | valeur hexadécimale | couleur rgb, etc.
+                    </p>
+                  </td>
+                  <td>
+                    color: orangered; <br/>
+                    color: #ff5733 <br/>
+                    color: rgb(214, 122, 127);
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    background-color
+                  </td>
+                  <td>
+                    définit la couleur de l'arrière-plan
+                  </td>
+                  <td>
+                    nom de la couleur | valeur hexadécimale | couleur rgb, etc.
+                    </p>
+                  </td>
+                  <td>
+                    background-color: blue; <br/>
+                    background-color: #ff5733
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    text-align
+                  </td>
+                  <td>
+                    définit l'alignement horizontal d'un élément bloc
+                  </td>
+                  <td>
+                    left | center | right | justify
+                  </td>
+                  <td>
+                    text-align: right;
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    list-style
+                  </td>
+                  <td>
+                    définit la forme des puces de liste
+                  </td>
+                  <td>
+                    disc | circle | square, | decimal
+                  </td>
+                  <td>
+                    list-style: circle
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </span>
+        </section>
+        <section>
+          <span class="r-fit-text">
+            <h4>CSS – ressources utiles</h4>
+            <ul>
+              <li>W3C <a href="https://www.w3.org/Style/CSS/">https://www.w3.org/Style/CSS/</a></li>
+              <li>W3C CSS validator : <a href="https://jigsaw.w3.org/css-validator/">https://jigsaw.w3.org/css-validator/</a></li>
+              <li>CSS cheat sheet : <a href="https://github.com/AdamMarsden/css-cheat-sheet">https://github.com/AdamMarsden/css-cheat-sheet</a></li>
+            </ul>
+          </span>
+        </section>
+      </section>
+
+      <section>
+        <span class="r-fit-text">
+          <h3>eXtensible Stylesheet Language</h3>
+        </span>
+      </section>
+
+      <section>
+        <span class="r-fit-text">
+          <h4>XSL</h4>
+          <p>XSL (eXtensible Stylesheet Language), ou langage extensible de feuille de style, regroupe deux éléments :</p>
+          <ul>
+            <li>XSLT (eXtensible Stylesheet Language Transformations) qui est un langage spécialisé dans la transformation de documents XML</li>
+            <li>XSL-FO (eXtensible Stylesheet Language - Formating Objects) qui est un langage permettant de décrire précisément la disposition d’un texte sur une page. Il est très utilisé pour produire des documents PDF ou TEX.</li>
+          </ul>
+        </span>
+      </section>
+      
+      <section>
+        <section>
+          <span class="r-fit-text">
+            <h4>XSLT - eXtensible Stylesheet Language Transformations</h4>
+            <p>XSLT est un langage de programmation fonctionnel qui permet de transformer un document XML en une autre ressource textuelle, éventuellement non XML.</p>
+            <p>XSLT peut être utilisé de deux manières :</p>
+            <ul>
+              <li>côté serveur, avec une transformation statique ou dynamique qui requiert un processeur XSLT</li>
+              <li>côté client (dans le navigateur), en liant un document XML à une feuille de style XSLT 1.0</li>
+            </ul>
+            <p>XSLT repose en partie sur l’utilisation des chemins XPath.</p>
+          </span>
+        </section>
+  
+        <section>
+          <span class="r-fit-text">
+            <h5>XSLT – xsl:stylesheet</h5>
+            <p>Un document XSLT est un document XML, et son élément racine est stylesheet ou transform, au choix. Les documents XSLT sont dans l’espace de nom http://www.w3.org/1999/XSL/Transform et souvent prefixés xsl:</p>
+            <pre><code>&lt;xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform" version="1.0"/&gt;</code></pre>
+            <p>L’attribut version est obligatoire, nous utiliserons la version 1.0.</p>
+          </span>
+        </section>
+  
+        <section>
+          <span class="r-fit-text">
+            <h5>XSLT – instruction de traitement</h5>
+            <p>Les documents XML publiés directement par l’intermédiaire d’un navigateur Web peuvent avoir dans leur prologue une instruction de traitement xml-stylesheet renvoyant vers une feuille de style :</p>
+            <pre><code>&lt;?xml-stylesheet href="mon/fichier/xsl.xsl" type="application/xml"?&gt;</code></pre>
+          </span>
+        </section>
+  
+        <section>
+          <span class="r-fit-text">
+            <h5>XSLT – xsl:output</h5>
+            <p>
+              Un des premiers éléments de haut niveau que l’on trouve est xsl:output, qui permet de spécifier le format de
+              sortie :
+            </p>
+            <pre><code>&lt;xsl:output method="xhtml" encoding="UTF-8" indent="yes" omit-xml-declaration="no"/&gt;</code></pre>
+            <ul>
+              <li>method : format de sortie : xml | html | xhtml | text</li>
+              <li>encoding : encodage des caractères dans le document de sortie</li>
+              <li>indent : indentation du document de sortie, yes | no</li>
+              <li>omit-xml-declaration : inclure une déclaration XML en sortie, yes | no</li>
+            </ul>
+          </span>
+        </section>
+  
+        <section>
+          <span class="r-fit-text">
+            <h5>XSLT – modèles et règles modèles</h5>
+            <p>Les règles de transformation sont définies par l’élément xsl:template. Chaque règle possède</p>
+            <ul>
+              <li>soit un attribut match, qui sélectionne un ou plusieurs nœuds XML par l’intermédiaire d’un chemin XPath</li>
+              <li>soit un attribut name, qui permet de nommer cette instruction, et d’appeler cette règle pour l’exécuter (système de macro)</li>
+            </ul>
+            <pre>
+              <code>
+<xsl:template match="/"></xsl:template>
+<xsl:template name="maRegle"></xsl:template>
+              </code>
+            </pre>
+          </span>
+        </section>
+  
+  
+        <section>
+          <span class="r-fit-text">
+            <h5>XSLT – appliquer les modèles</h5>
+            <ul>Les règles contenues dans un xsl:template vont s’appliquer à tous les nœuds ciblés par l’attribut match. Ces règles vont s’exprimer par l’intermédiaire des éléments suivants :</ul>
+            <ul>
+              <li>xsl:apply-templates applique les règles en descendant dans les nœuds. L’utilisation d’un attribut select permet de spécifier un ordre d’exécution</li>
+              <li>xsl:value-of retourne le contenu textuel du nœud ciblé son l’attribut select</li>
+            </ul>
+          </span>
+        </section>
+  
+  
+        <section>
+          <span class="r-fit-text">
+            <h5>xsl:value-of & xsl:apply-templates</h5>
+<pre>
+  <code>
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;?xml-stylesheet href="style.xsl" type="application/xml"?&gt;
+<person>
+ <identity>
+   <surname>Hugo</surname>
+   <forename>Victor</forename>
+ </identity>
+</person>    
+  </code>
+</pre>
+            <pre>
+              <code>
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+<xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform" version="1.0">
+ <xsl:output method="xml" encoding="UTF-8" indent="yes" omit-xml-declaration="no"></xsl:output>
+ <!-- on cible ici le nœud racine -->
+ <xsl:template match="/">
+ <!-- application des règles définies pour les descendant -->
+   <xsl:apply-templates></xsl:apply-templates>
+ </xsl:template>
+ <xsl:template match="identity">
+   <!-- on ne récupère que le nom de famille -->
+   <!-- le chemin Xpath est ici relatif au nœud identity -->
+   <xsl:value-of select="surname"></xsl:value-of>
+ </xsl:template>
+</xsl:stylesheet>
+              </code>
+            </pre>
+          </span>
+        </section>
+  
+        <section>
+          <span class="r-fit-text">
+            <h5>XSLT – les nœuds</h5>
+            <ul>
+              <li>xsl:element génère un nœud élément dont le nom est défini par l’attribut name</li>
+              <li>xsl:attribute génère un nœud attribut dont le nom est défini par l’attribut name</li>
+              <li>xsl:text génère un nœud textuel</li>
+              <li>xsl:comment génère un nœud commentaire</li>
+            </ul>
+          </span>
+        </section>
+  
+  
+        <section>
+          <span class="r-fit-text">
+            <h5>xsl:element, attribute, text & comment</h5>
+            <pre>
+              <code>
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;?xml-stylesheet href="style.xsl" type="application/xml"?&gt;
+<person>
+ <identity>
+   <surname>Hugo</surname>
+   <forename>Victor</forename>
+ </identity>
+</person>    
+              </code>
+            </pre>            
+            <pre>
+              <code>
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+<xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform" version="1.0">
+<xsl:output method="xml" encoding="UTF-8" indent="yes" omit-xml-declaration="no"></xsl:output>
+<xsl:template match="/">
+  <!-- génère en sortie un élément html contenant
+   le texte Hello World et un commentaire-->
+  <xsl:comment>un commentaire</xsl:comment>
+  <xsl:element name="html">
+    <xsl:text>Hello World</xsl:text>
+  </xsl:element>
+</xsl:template>
+</xsl:stylesheet>
+              </code>
+            </pre>
+          </span>
+        </section>
+        <section>
+          <span class="r-fit-text">
+            <h5>xsl:element, attribute, text 2</h5>
+            <pre>
+              <code>
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;?xml-stylesheet href="style.xsl" type="application/xml"?&gt;
+<person>
+ <identity>
+   <surname>Hugo</surname>
+   <forename>Victor</forename>
+ </identity>
+</person>    
+              </code>
+            </pre>
+            <pre>
+              <code>
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+<xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform" version="1.0">
+<xsl:output method="xml" encoding="UTF-8" indent="yes" omit-xml-declaration="no"></xsl:output>
+<xsl:template match="/">
+  <!-- génère aussi en sortie un élément html contenant le texte Hello World -->
+  &lt;html&gt;Hello World&lt;/html&gt;
+</xsl:template>
+</xsl:stylesheet>
+              </code>
+            </pre>
+          </span>
+        </section>
+        <section>
+          <span class="r-fit-text">
+            <h5>XSLT – les boucles et tris</h5>
+              <p>xsl:for-each exécution d’instructions en bouclant sur chacun des nœuds désignés par l’attribut select</p>
+              <p>xsl:sort tri de la séquence de nœuds sélectionnés par xsl:for-each ou xsl:apply-templates. Les attributs select
+              et order (ascending|descending) peuvent être utilisés pour préciser les nœuds qui doivent servir à trier et le
+              sens du tri.</p>
+          </span>
+        </section>
+  
+  
+        <section>
+          <span class="r-fit-text">
+            <h5>xsl:for-each & xsl:sort</h5>
+            <pre>
+              <code>
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;?xml-stylesheet href="style.xsl" type="application/xml"?&gt;
+<list>
+ <item>item C</item>
+ <item>item B</item>
+ <item>item A</item>
+</list>
+              </code>
+            </pre>
+            <pre>
+              <code>
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+<xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform" version="1.0">
+ <xsl:output method="xml" encoding="UTF-8" indent="yes" omit-xml-declaration="no"/>
+ <xsl:template match="/">
+<!-- pour chaque item-->
+   <xsl:for-each select="list/item">
+<!-- on les trie par ordre alphabétique-->
+     <xsl:sort select="." order="ascending"/>
+<!-- on récupère la valeur textuelle après 'item ' -->
+     <xsl:value-of select="substring-after(., 'item ')"/>
+   </xsl:for-each>
+ </xsl:template>
+</xsl:stylesheet>
+
+              </code>
+            </pre>
+          </span>
+        </section>
+  
+        <section>
+          <span class="r-fit-text">
+            <h5>XSLT – les conditions</h5>
+            <p>xsl:if instruction conditionnelle, exécutée si les dispositions de l’attribut test sont vraies.</p>
+            <p>
+              xsl:choose exécution d’une série de tests exprimés par une série de sous-éléments xsl:when et un traitement
+              par défaut (xsl:otherwise).
+            </p>
+          </span>
+        </section>
+        <section>
+          <span class="r-fit-text">
+            <h5>xsl:if & xsl:choose</h5>
+            <pre>
+              <code>
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;?xml-stylesheet href="style.xsl" type="application/xml"?&gt;
+<list>
+ <item>item C</item>
+ <item>item B</item>
+ <item>item A</item>
+</list>
+              </code>
+            </pre>
+            <pre>
+              <code>
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+<xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform" version="1.0">
+<xsl:output method="xml" encoding="UTF-8" indent="yes" omit-xml-declaration="no"/>
+<xsl:template match="/">
+  <!-- test existence d'éléments item -->
+  <xsl:if test="list/item">
+    <!-- pour chaque item… -->
+    <xsl:for-each select="list/item">
+      <xsl:choose>
+        <!-- …on teste sa position -->
+        <xsl:when test="position() !=last()">
+          <xsl:value-of select="concat(., ', ')"/>
+        </xsl:when>
+        <xsl:otherwise>
+          <xsl:value-of select="concat(., '.')"/>
+        </xsl:otherwise>
+      </xsl:choose>
+    </xsl:for-each>
+  </xsl:if>
+</xsl:template>
+</xsl:stylesheet>
+
+              </code>
+            </pre>
+          </span>
+        </section>
+      </section>
+    </div>
+  </div>
+
+  <script src="../dist/reveal.js"></script>
+  <script src="../plugin/notes/notes.js"></script>
+  <script src="../plugin/markdown/markdown.js"></script>
+  <script src="../plugin/highlight/highlight.js"></script>
+  <script>
+    // More info about initialization & config:
+    // - https://revealjs.com/initialization/
+    // - https://revealjs.com/config/
+    Reveal.initialize({
+      hash: true,
+
+      // Learn about plugins: https://revealjs.com/plugins/
+      plugins: [RevealMarkdown, RevealHighlight, RevealNotes]
+    });
+  </script>
+</body>
+
+</html>

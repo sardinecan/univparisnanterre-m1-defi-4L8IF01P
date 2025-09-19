@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+  <title>reveal.js</title>
+
+  <link rel="stylesheet" href="../dist/reset.css">
+  <link rel="stylesheet" href="../dist/reveal.css">
+  <link rel="stylesheet" href="../dist/theme/blood.css">
+
+  <!-- Theme used for syntax highlighted code -->
+  <link rel="stylesheet" href="../plugin/highlight/monokai.css">
+
+  <link rel="stylesheet" href="../css/local.css">
+</head>
+
+<body>
+  <div class="reveal">
+    <div class="slides">
+      <section>
+        <span class="r-fit-text">
+          <h1>Document structuré et métadonnées</h1>
+          <p class="alignCenter">Introduction au langage XML</p>
+        </span>
+      </section>
+
+
+      <section>
+        <span class="r-fit-text">
+          <h2>XPath</h2>
+        </span>
+      </section>
+
+      <section>
+        <span class="r-fit-text">
+          <h3>Retour sur la notion d’arborescence</h3>
+          <p>Le texte peut être vu comme une hiérarchie ordonnée d’objets contenus (OHCO – ordered hierarchy of content objects)<sup>1</sup> :</p>
+          <p>
+            les objets contenus sont, par exemple, des chapitres, des sections, des sous-sections, des paragraphes, des citations, etc., ces objets sont « imbriqués » les uns dans les autres – une section contient plusieurs paragraphes – c’est
+            pourquoi on parle de structure hiérarchique,
+            ces mêmes objets apparaissent les uns à l’intérieur des autres, mais également les uns à la suite des autres :
+          </p>
+          <ul>
+            <li>le texte est donc ordonné ;</li>
+            <li>Le modèle de données de XML, arborescent, est précisément conforme à OHCO ;</li>
+          </ul>
+          <p>
+            Cette structure hiérarchique (arbre XML) est facilement compréhensible par l’homme, mais également par la
+            machine. Il est donc très aisé de manipuler ce type de données.
+          </p>
+          <cite><sup>1</sup>Steve DeRose, David Durand, Elli Mylonas, and Allen Renear’s 1990 “What is text, really?”</cite>
+        </span>
+      </section>
+
+
+      <section>
+        <section>
+          <span class="r-fit-text">
+            <h3>Retour sur la notion d’arborescence</h3>
+            <pre>
+              <code>
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+<personnes>
+ <personne>
+   <identité>
+     <prénom>Victor</prénom>
+     <nom>Hugo</nom>
+   </identité>
+   <!-- à l'avenue du même nom -->
+   <adresse>avenue Victor-Hugo à Paris</adresse>
+   <existence>
+     <date type="naissance">26 février 1802</date>
+     <date type="décès">22 mai 1885</date>
+   </existence>
+ </personne>
+</personnes>
+
+              </code>
+            </pre>
+            <p>
+              Représenter l’arbre de ce document XML. Faire attention à l’élément racine, au texte, ainsi qu’aux attributs.
+            </p>
+          </span>
+        </section>
+        <section>
+          <img src=" ../assets/img/arbreXML.png" alt="Arbre XML"/>
+        </section>
+      </section>
+
+      <section>
+        <span class="r-fit-text">
+          <h3>XML Path Language : langage de chemin XML</h3>
+          <p>
+            XPath est principalement utilisé par les langages de programmation XSLT et XQuery.
+            C’est un langage de requête pour identifier des parties d’un documents XML.
+            Une requête ou expression XPath permet de rechercher des nœuds.
+            Le résultat de cette requête est une séquence de nœuds ou de valeurs atomiques.
+          </p>
+        </span>
+      </section>
+
+      <section>
+        <span class="r-fit-text">
+          <h3>Nœuds – notions</h3>
+          <blockquote>
+            <p>« Un document XML est une arborescence de nœuds. Certains nœuds contiennent d’autres nœuds. Un seul nœuds racine contient enfin tous les autres nœuds. XPath est un langage pour sélectionner des nœuds et ensembles de nœuds de cette arborescence.»<sup>1</sup></p>
+          </blockquote>
+          <p>Il existe 7 types de nœuds :</p>
+          <ul>
+            <li>le nœud racine (≠ de l’élément racine, on parle aussi de nœud document)</li>
+            <li>les nœuds éléments</li>
+            <li>les nœuds attributs</li>
+            <li>les nœuds texte</li>
+            <li>les nœuds commentaires</li>
+            <li>les nœuds instructions de traitement</li>
+            <li>les nœuds d’espace de noms</li>
+          </ul>
+          <cite><sup>1</sup>Harold, Elliotte Rusty et Means, W. Scott. « XML en concentré : manuel de référence »</cite>
+        </span>
+      </section>
+
+      <section>
+        <span class="r-fit-text">
+          <h3>Types de données</h3>
+          <p>Toute expression XPath retourne un de ces 4 types de données</p>
+          <ul>
+            <li>nœuds : une séquence de 0 ou plusieurs nœuds</li>
+            <li>chaîne de caractères : une séquence de 0 ou plusieurs caractères unicode</li>
+            <li>nombres : les nombres XPath sont des nombres à virgule flottante, et incluent les valeurs « Inf », « -Inf » et « NaN »</li>
+            <li>booléens : une valeur binaire (true ou false)</li>
+          </ul>
+        </span>
+      </section>
+
+      <section>
+        <span class="r-fit-text">
+          <h3>Chemin Xpath</h3>
+          <p>Une Expression XPath indique un chemin depuis un nœud de départ vers un nœud ou un ensemble de nœuds cibles.</p>
+          <p>Un chemin est dit absolu lorsqu’il commence à la racine, et relatif lors qu’il part d’un nœud courant ou contextuel.</p>
+          <p>Un chemin est composé d’étapes de parcours, séparées par « / ». Placé en début d’expression, le signe « / » représentant le nœud racine.</p>
+        </span>
+      </section>
+
+      <section>
+        <span class="r-fit-text">
+          <h4>Étape Xpath</h4>
+          <p>Dans une étape on trouve 3 concepts : un axe, un filtre, un ou des prédicats </p>
+          <p class="alignCenter">axe::filtre[prédicat_1][prédicat_N]</p>
+          <p>L’axe est le sens du parcours, le filtre correspond aux nœuds à atteindre et les prédicats, optionnels, sont les conditions qui doivent être remplies par les nœuds recherchés.</p>
+        </span>
+      </section>
+
+      <section>
+        <section>
+          <span class="r-fit-text">
+            <h4>Axes Xpath</h4>
+            <ul>
+              <li>self:: : nœud courant ;</li>
+              <li>attribute:: : nœud attribut – c’est un axe particulier ;</li>
+              <li>child:: : nœud enfant – seuls les nœuds racine et éléments ont des enfants ;</li>
+              <li>parent:: : le nœud parent</li>
+              <li>descendant:: tous les nœuds contenus par le nœud courant</li>
+              <li>ancestor:: tous les nœuds qui contiennent le nœud courant</li>
+              <li>ancestor-or-self:: tous les nœuds qui contiennent le nœud courant, y compris ce dernier</li>
+              <li>descendant-or-self:: tous les nœuds contenus par le nœud courant, y compris ce dernier</li>
+              <li>following:: tous les nœuds qui suivent le nœud courant</li>
+              <li>preceding:: tous les nœuds qui précèdent le nœud courant</li>
+              <li>following-sibling:: tous les nœuds qui partagent un parent et suivent le nœud courant</li>
+              <li>preceding-sibling:: tous les nœuds qui partagent un parent et précèdent le nœud courant</li>
+            </ul>
+          </span>
+        </section>
+        <section>
+          <span class="r-fit-text">
+            <img src=" ../assets/img/axesXML.png" alt="Axes"/>
+          </span>
+        </section>
+      </section>
+
+      <section>
+        <span class="r-fit-text">
+          <h4>les filtres</h4>
+          <ul>
+            <li>nomElement : sélectionne les nœuds qui portent le même nom</li>
+            <li>text() : sélectionne les nœuds de type texte</li>
+            <li>comment() : sélectionne les nœuds de type commentaire</li>
+            <li>processing-instruction() : sélectionne les nœuds de type instruction de traitement</li>
+          </ul>
+          <p>Les Jokers permettent de trouver plusieurs éléments et types de nœuds en même temps, sans connaître leur nom.</p>
+          <ul>
+            <li>* : tout nœud élément quelque soit son nom</li>
+            <li>node() : tous les nœuds (racine, éléments, attributs, commentaires, etc.)</li>
+            <li>@* : tout nœud attribut quelque soit son nom</li>
+          </ul>
+        </span>
+      </section>
+
+
+      <section>
+        <section>
+          <span class="r-fit-text">
+            <h4>Exemple XPath</h4>
+            <pre>
+              <code>
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;?xml-stylesheet type="text/xsl" href="xslt.xsl"?&gt;
+<personnes>
+  <personne>
+    <identité>
+      <prénom>Victor</prénom>
+      <nom>Hugo</nom>
+    </identité>
+    <!-- à l'avenue du même nom-->
+    <adresse>avenue Victor-Hugo à Paris</adresse>
+    <existence>
+      <date type="naissance" norm="1802-02-26">26 février 1802</date>
+      <lieu type="naissance">Besançon</lieu>
+      <date type="décès" norm="1885-05-22">22 mai 1885</date>
+      <lieu type="décès">Paris</lieu>
+    </existence>
+  </personne>
+</personnes>
+
+              </code>
+            </pre>
+          </span>
+        </section>
+        <section>
+          <span class="r-fit-text">
+            <ul>
+              <li>/ : nœud racine ou document, retourne tout le document</li>
+              <li>/child::node() : tous les nœuds enfants du nœud racine</li>
+              <li>/child::personnes : l’élément personnes, enfant du nœud racine</li>
+              <li>/child::personnes/child::personne : l’élément personne, fils de personnes</li>
+              <li>/child::personnes/child::personne/child::existence/child::date/attribute::type : les attributs @type des</li>
+              <li>éléments date</li>
+            </ul>
+          </span>
+        </section>
+        <section>
+          <span class="r-fit-text">
+            <p>Syntaxe abrégée</p>
+            <ul>
+              <li>child:: est l’axe par défaut, il peut être omis : /child::personnes = /personnes</li>
+              <li>/descendant-or-self::node()/ (tous les descendants) peut être remplacé par « // » : /child::personnes/child::personne/child::existence/child::date = //date</li>
+              <li>attribute:: (nœud attribut) peut être remplacé par « @ » : //attribute::type = //@type</li>
+              <li>self::node() (nœud courant) peut être remplacé par « . »</li>
+              <li>parent::node() (nœud parent) peut être remplacé par « .. » : ../nœudParent</li>
+            </ul>
+          </span>
+        </section>
+        <section>
+          <span class="r-fit-text">
+            <ul>
+              <li>/ : nœud racine ou document, retourne tout le document</li>
+              <li>/node() : tous les nœuds enfants du nœud racine</li>
+              <li>/personnes : l’élément personnes, enfant du nœud racine</li>
+              <li>/personnes/personne : l’élément personne, fils de personnes</li>
+              <li>/personnes/personne//date/@type : les attributs @type des éléments date</li>
+            </ul>
+          </span>
+        </section>
+      </section>
+
+      <section>
+        <section>
+          <span class="r-fit-text">
+            <h3>Les prédicats ou conditions</h3>
+            <p>Chaque étape d’un chemin XPath peut contenir 0 ou plusieurs prédicats</p>
+            <p>Un prédicat est une expression XPath entre crochets « [] » qui suit le test d’un filtre (ou nœud)</p>
+            <p>Un prédicat correspond à une condition que doit remplir le nœud pour être retenu</p>
+          </span>
+        </section>
+        <section>
+          <span class="r-fit-text">
+            <h3>Exemples Prédicat</h3>
+            <pre>
+              <code>
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;?xml-stylesheet type="text/xsl" href="xslt.xsl"?&gt;
+<personnes>
+  <personne>
+    <identité>
+      <prénom>Victor</prénom>
+      <nom>Hugo</nom>
+    </identité>
+    <!-- à l'avenue du même nom-->
+    <adresse>avenue Victor-Hugo à Paris</adresse>
+    <existence>
+      <date type="naissance" norm="1802-02-26">26 février 1802</date>
+      <lieu type="naissance">Besançon</lieu>
+      <date type="décès" norm="1885-05-22">22 mai 1885</date>
+      <lieu type="décès">Paris</lieu>
+    </existence>
+  </personne>
+</personnes>
+
+              </code>
+            </pre>
+          </span>
+        </section>
+        <section>
+          <span class="r-fit-text">
+            <ul>
+              <li>//identité[prénom] : tous les éléments identité, s’ils possèdent un sous-élément prénom</li>
+              <li>//prénom[parent::identité] : tous les éléments prénom, s’ils possèdent un parent identité</li>
+              <li>//date[@type] : tous les éléments date s’ils possèdent un attribut type</li>
+              <li>//lieu[@type='décès'] : tous les éléments lieu, s’ils possèdent un attribut type qui a pour valeur 'décès'</li>
+            </ul>
+          </span>
+        </section>
+      </section>
+
+
+      <section>
+        <section>
+          <h3>Les Opérateurs</h3>
+        </section>
+        <section>
+          <span class="r-fit-text">
+            <h4>Opérateurs arithmétiques</h4>
+            <pre><code>/data/num[1] - /data/num[2]</code></pre>
+            <ul>
+              <li>addition « + »</li>
+              <li>soustraction « - »</li>
+              <li>multiplication « * »</li>
+              <li>division « div »</li>
+              <li>modulo « mod »</li>
+            </ul>
+          </span>
+        </section>
+        <section>
+          <span class="r-fit-text">
+            <h4>Opérateurs de comparaison</h4>
+            <pre>
+              <code>
+//p[position() > 1]
+//chapitre[head != 'Introduction']
+//chapitre/[@type = 'Introduction' or @type = 'conclusion']
+              </code>
+            </pre>
+              <ul>
+                <li>inférieur* « < » inférieur ou égal* « <= » supérieur* « > »</li>
+                <li>supérieur ou égal* « >= »</li>
+                <li>égal « = »</li>
+                <li>différent « != »</li>
+                <li>et « and »</li>
+                <li>or « or »</li>
+              </ul>
+              <p>*Dans un document XSLT on utilisera &amp;lt; et &amp;gt;</p>
+          </span>
+        </section>
+      </section>
+
+      <section>
+        <section>
+          <span class="r-fit-text">
+            <h3>Fonctions XPath 1.0</h3>
+          </span>
+        </section>
+        <section>
+          <span class="r-fit-text">
+            <h4>Fonctions sur les nombres</h4>
+            <pre>
+              <code>
+<!-- <node>string</node> -->
+number(node) => NaN
+<!-- <node>2</node> -->
+/node/number() => 2.0
+<!-- <node>3.14</node> -->
+ceiling(node) => 4.0
+<!-- <node>3.14</node> -->
+round(node) => 3.0
+
+              </code>
+            </pre>
+            <ul>
+              <li>number number(object?) : convertit son argument en nombre</li>
+              <li>number sum(node-set nodes) : somme de tous les nœuds en argument</li>
+              <li>number floor(number x) : retourne le plus grand entier inférieur ou égal à x</li>
+              <li>number ceiling(number x) : retourne le plus petit entier supérieur ou égal à x</li>
+              <li>number round(number x) : retourne l’entier le plus proche de x</li>
+            </ul>
+          </span>
+        </section>
+        <section>
+          <span class="r-fit-text">
+            <h4>Fonctions sur les booléens</h4>
+            <pre>
+              <code>
+<!-- <node>string</node> -->
+boolean(node) => true
+<!-- <node>string</node> -->
+boolean(node/sub)=> false
+<!-- <node>string</node> -->
+not(boolean(node/sub))=> true
+
+              </code>
+            </pre>
+            <ul>
+              <li>true() => true</li>
+              <li>boolean boolean(object o) : convertit l’argument en booléen</li>
+              <li>boolean not(boolean) : inverse la valeur de l’argument (vrai devient faux et faux devient vrai)</li>
+              <li>boolean true() : retourne toujours vrai</li>
+              <li>boolean false() : retourne toujours faux</li>
+            </ul>
+          </span>
+        </section>
+        <section>
+          <span class="r-fit-text">
+            <h4>Fonctions sur les nœuds</h4>
+            <pre>
+              <code>
+<!-- <root><node/><node/></root> -->
+//node/position() => (1, 2)
+<!-- <root><node/><node/></root> -->
+count(//node) => 2
+<!--
+<ns:root xmlns:ns="http://ns">
+<ns:node/>
+</ns:root>-->
+name(/ns:root) => ns:root (préfixe + nom)
+local-name(/ns:root) => root
+
+              </code>
+            </pre>
+            <ul>
+              <li>number position() : position du nœud courant dans l’ensemble contextuel</li>
+              <li>number count(nodeset?) : compte le nombre de nœuds en argument</li>
+              <li>string local-name(node-set?) : retourne le nom local du nœud</li>
+              <li>string name(node-set?) : retourne le nom qualifié du nœud (préfixe + nom local)</li>
+              <li>string namespace-uri(node-set?) : retourne l’espace de nom du nœud</li>
+            </ul>
+          </span>
+        </section>
+        <section>
+          <span class="r-fit-text">
+            <h4>Fonctions sur les chaînes de caractères</h4>
+            <pre>
+              <code>
+<!-- <root><node>10</node></root> -->
+/root/node/string() => '10'
+<!-- <root><node>10</node></root> -->
+/root/node/string-length() => 2
+concat('Hello', ' World') => 'Hello World'
+<!-- <node att="Hello">World</node> -->
+/node/concat(@att, .) => 'HelloWorld'
+
+              </code>
+            </pre>
+            <ul>
+              <li>string string(string?) : convertit un objet en chaîne de caractères</li>
+              <li>string normalize-space(string?) : retire les blancs en début ou fin de chaîne, et remplace les groupes</li>
+              <li>d’espaces ou les retour à la ligne par un espace unique</li>
+              <li>string concat(string, string, string*) : concatène les arguments</li>
+              <li>number string-length(string?) : retourne la longueur de la chaîne de caractères en argument</li>
+              <li>boolean starts-with(string s1, string s2) : vérifie si la chaîne s1 commence par la chaîne s2</li>
+            </ul>
+          </span>
+        </section>
+        <section>
+          <span class="r-fit-text">
+            <h4>Fonctions sur les chaînes de caractères</h4>
+            <pre>
+              <code>
+<!-- <root><node>Hello</node></root> -->
+/root/node/contains(., 'Hello') => true
+<!-- <root>Hello World</root> -->
+substring-before(/root, ' World') => 'Hello'
+<!-- <root>Hello World</root> -->
+substring(/root, 7, 5) => World
+substring(/root, 7) => World
+
+              </code>
+            </pre>
+            <ul>
+              <li>boolean contains(string s1, string s2) : vérifie sur la chaîne s1 contient la chaîne s2</li>
+              <li>string substring-before(string s1, string s2) : retourne la sous-chaîne de s1 placée avant s2</li>
+              <li>string substring-after(string s1, string s2) : retourne la sous-chaîne de s1 placée après s2</li>
+              <li>string substring(string s, number index, number length?) : retourne la sous-chaîne de s commençant à l’index et de longueur lenght</li>
+              <li>string translate(string s1, string s2, string s3) : remplace dans s1 chaque occurrence de s2 par une occurrence de s3</li>
+            </ul>
+          </span>
+        </section>
+      </section>
+
+
+    </div>
+  </div>
+
+  <script src="../dist/reveal.js"></script>
+  <script src="../plugin/notes/notes.js"></script>
+  <script src="../plugin/markdown/markdown.js"></script>
+  <script src="../plugin/highlight/highlight.js"></script>
+  <script>
+    // More info about initialization & config:
+    // - https://revealjs.com/initialization/
+    // - https://revealjs.com/config/
+    Reveal.initialize({
+      hash: true,
+
+      // Learn about plugins: https://revealjs.com/plugins/
+      plugins: [RevealMarkdown, RevealHighlight, RevealNotes]
+    });
+  </script>
+</body>
+
+</html>
